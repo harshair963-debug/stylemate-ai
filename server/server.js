@@ -30,9 +30,10 @@ async function getGradioClient() {
 // Middleware
 app.use(cors({
   origin: [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173"
-  ]
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://stylemate-ai-web.vercel.app"
+]
 }));
 
 app.use(express.json());
@@ -65,7 +66,46 @@ app.get("/api/health", (req, res) => {
     model: "IDM-VTON"
   });
 });
+// Fetch clothing image through backend
+app.get("/api/clothing-image", async (req, res) => {
+  try {
+    const imageUrl = req.query.url;
 
+    if (!imageUrl) {
+      return res.status(400).send("Image URL is required");
+    }
+
+    const parsedUrl = new URL(imageUrl);
+
+    if (
+      parsedUrl.protocol !== "https:" ||
+      parsedUrl.hostname !== "images.unsplash.com"
+    ) {
+      return res.status(400).send("Invalid image URL");
+    }
+
+    const response = await fetch(imageUrl);
+
+    if (!response.ok) {
+      return res.status(502).send("Could not fetch clothing image");
+    }
+
+    const contentType = response.headers.get("content-type") || "";
+
+    if (!contentType.startsWith("image/")) {
+      return res.status(400).send("URL did not return an image");
+    }
+
+    const imageBuffer = Buffer.from(await response.arrayBuffer());
+
+    res.set("Content-Type", contentType);
+    res.send(imageBuffer);
+
+  } catch (error) {
+    console.error("Clothing image fetch error:", error);
+    res.status(500).send("Failed to fetch clothing image");
+  }
+});
 // Virtual Try-On
 app.post(
   "/api/try-on",
