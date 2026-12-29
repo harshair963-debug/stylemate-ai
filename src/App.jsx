@@ -298,7 +298,7 @@ const productMatches = {
     price: 1299,
     category: "Shirt",
     emoji: "👔",
-    image: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600",
+    image: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=800&q=80"
   },
   "Blue Denim Jeans": {
     price: 1499,
