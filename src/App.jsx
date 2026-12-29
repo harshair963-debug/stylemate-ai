@@ -45,7 +45,7 @@ useEffect(() => {
   );
 }, [shoppingBag]);
 useEffect(() => {
-  fetch("https://stylemate-api-zd47.onrender.com/api/try-on")
+  fetch("https://stylemate-api-zd47.onrender.com/api/health")
     .then((response) => response.json())
     .then((data) => {
       setBackendStatus(data.message);
@@ -58,7 +58,7 @@ useEffect(() => {
 const getRecommendations = async () => {
   try {
     const response = await fetch(
-      "https://stylemate-api-zd47.onrender.com/api/try-on",
+      "https://stylemate-api-zd47.onrender.com/api/recommendations",
       {
         method: "POST",
         headers: {
@@ -158,13 +158,15 @@ const handleDressingRoomTryOn = async () => {
   setTryOnResult(null);
 
   try {
-    const imageResponse = await fetch(selectedGarment.image);
+    const imageResponse = await fetch(
+  `${import.meta.env.VITE_API_URL}/api/clothing-image?url=${encodeURIComponent(selectedGarment.image)}`
+);
 
-    if (!imageResponse.ok) {
-      throw new Error("Could not load selected clothing image.");
-    }
+if (!imageResponse.ok) {
+  throw new Error("Could not load selected clothing image.");
+}
 
-    const imageBlob = await imageResponse.blob();
+const imageBlob = await imageResponse.blob();
 
     const clothingFile = new File(
       [imageBlob],
