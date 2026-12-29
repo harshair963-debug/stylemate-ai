@@ -45,7 +45,7 @@ useEffect(() => {
   );
 }, [shoppingBag]);
 useEffect(() => {
-  fetch("http://localhost:5000/api/health")
+  fetch("https://stylemate-api-zd47.onrender.com/api/try-on")
     .then((response) => response.json())
     .then((data) => {
       setBackendStatus(data.message);
@@ -58,7 +58,7 @@ useEffect(() => {
 const getRecommendations = async () => {
   try {
     const response = await fetch(
-      "http://localhost:5000/api/recommendations",
+      "https://stylemate-api-zd47.onrender.com/api/try-on",
       {
         method: "POST",
         headers: {
@@ -120,7 +120,7 @@ const handleTryOn = async () => {
     formData.append("clothingImage", clothingImageFile);
 
     const response = await fetch(
-      "http://localhost:5000/api/try-on",
+      "https://stylemate-api-zd47.onrender.com/api/try-on",
       {
         method: "POST",
         body: formData
@@ -182,7 +182,7 @@ const handleDressingRoomTryOn = async () => {
     );
 
     const response = await fetch(
-      "http://localhost:5000/api/try-on",
+      "https://stylemate-api-zd47.onrender.com/api/try-on",
       {
         method: "POST",
         body: formData
