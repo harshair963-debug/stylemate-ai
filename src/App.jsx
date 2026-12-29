@@ -168,11 +168,17 @@ if (!imageResponse.ok) {
 
 const imageBlob = await imageResponse.blob();
 
-    const clothingFile = new File(
-      [imageBlob],
-      "selected-garment.jpg",
-      { type: imageBlob.type || "image/jpeg" }
-    );
+    if (!imageBlob.type.startsWith("image/")) {
+  throw new Error(
+    `Selected product did not return an image. Received: ${imageBlob.type || "unknown"}`
+  );
+}
+
+const clothingFile = new File(
+  [imageBlob],
+  "selected-garment.jpg",
+  { type: "image/jpeg" }
+);
 
     const formData = new FormData();
 
